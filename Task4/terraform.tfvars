@@ -1,29 +1,14 @@
-# Environment
-environment             = ""
+environment              = "dev"
 
-# Cloud Configuration
-cloud_id                = "b1gxxxxxxxxxxxxxxxx"
-folder_id               = "b1gxxxxxxxxxxxxxxxx"
-zone                    = "ru-central1-a"
+cloud_id                 = "your-cloud-id"
+folder_id                = "your-folder-id"
+zone                     = "ru-central1-a"
 
-# Credentials
-access_key              = "YCAJxxxxxxxxxxxxxxxxxxxx"
-secret_key              = "YCPMxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+service_account_key_file = "/path/to/your/service-account-key.json"
 
-# Network Configuration
-vpc_cidr                = "10.0.0.0/16"
-k8s_subnet_cidr         = "10.0.1.0/24"
-services_subnet_cidr    = "10.0.2.0/24"
-availability_zones      = ["ru-central1-a", "ru-central1-b", "ru-central1-c"]
+vpc_cidr                 = "10.0.0.0/16"
+k8s_subnet_cidr          = "10.0.0.0/24"
+services_subnet_cidr     = "10.0.1.0/24"
+availability_zones       = ["ru-central1-a"]
 
-# Kubernetes Configuration
-k8s_service_account_id  = "ajexxxxxxxxxxxxxxxx"
-
-# Tags
-tags = {
-  Project               = "Future2.0"
-  ManagedBy             = "Terraform"
-  Environment           = "production"
-  CostCenter            = "IT-Infrastructure"
-  Owner                 = "Platform-Team"
-}
+k8s_service_account_id   = ""

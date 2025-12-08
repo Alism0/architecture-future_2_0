@@ -9,11 +9,10 @@ flowchart TD
     subgraph "Управляется Terraform <br>(Infrastructure)"
         
         subgraph "Yandex Cloud Resources"
-            VPC[VPC Network<br/>]
-            SubnetK8s[Subnet: k8s-cluster<br/>]
-            SubnetServices[Subnet: services<br/>]
+            VPC[VPC Network]
+            SubnetK8s[Subnet: k8s-cluster]
+            SubnetServices[Subnet: services]
             NAT[NAT Gateway]
-            SG[Security Groups]
         end
         
         subgraph "Managed Services"
