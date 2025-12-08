@@ -1,0 +1,90 @@
+flowchart LR
+    subgraph ExternalEntities["Внешние сущности"]
+        Patient[Пациент]
+        MedicalStaff[Медицинский сотрудник]
+        Analyst[Аналитик]
+        PharmaPartner[Фарм-партнёр]
+        EquipmentManufacturer[Производитель <br>оборудования]
+        Bank[Банк]
+        Regulator[Регуляторы]
+    end
+    
+    subgraph SupportingDomains["Поддерживающие домены"]
+        IdentityAndAccess[Identity & Access]
+        SecurityAndAudit[Security & Audit]
+        Observability[Observability]
+        DataGovernanceAndMetadata[Data Governance <br>& Metadata]
+        EnterpriseIntegrationsPlatform[Enterprise Integrations <br>Platform]
+        InfrastructureManagement[Infrastructure Management]
+    end
+    
+    subgraph BusinessDomains["Бизнес-домены"]
+        Customers[Customers]
+        ClinicalOperations[Clinical Operations]
+        MedicalRecordsAndData[Medical Records & Data]
+        MedicalAnalyticsAndAI[Medical Analytics & AI]
+        FinanceAndPayments[Finance & Payments]
+        HRAndStaff[HR & Staff]
+        GoodsAndSupplyChains[Goods & Supply Chains]
+        Pharmacy[Pharmacy]
+        MedicalEquipmentAndIoT[Medical Equipment & IoT]
+        DataAnalytics[Data Analytics]
+    end
+    
+    %% Сценарий 1: Приём пациента с кросс-продажей кредита
+    Patient -- "1.1. Регистрация/вход" --> IdentityAndAccess
+    IdentityAndAccess -- "1.2. Аутентификация" --> Customers
+    MedicalStaff -- "1.3. Приём пациента" --> ClinicalOperations
+    ClinicalOperations -- "1.4. Факт услуги" --> Customers
+    ClinicalOperations -- "1.5. Запрос мед.карты" --> MedicalRecordsAndData
+    Customers -- "1.6. Запрос кредита" --> FinanceAndPayments
+    FinanceAndPayments -- "1.7. Одобрение/отказ" --> Customers
+    
+    %% Сценарий 2: ИИ-анализ эффективности лечения
+    ClinicalOperations -- "2.1. Агрегированные <br>данные" --> DataGovernanceAndMetadata
+    MedicalRecordsAndData -- "2.2. Анонимизированные <br>данные" --> MedicalAnalyticsAndAI
+    MedicalAnalyticsAndAI -- "2.3. ML-модели" --> ClinicalOperations
+    MedicalAnalyticsAndAI -- "2.4. Аналитика" --> DataAnalytics
+    
+    %% Сценарий 3: Интеграция фарм-партнёра
+    PharmaPartner -- "3.1. Поставка товаров" --> EnterpriseIntegrationsPlatform
+    EnterpriseIntegrationsPlatform -- "3.2. Обработка" --> Pharmacy
+    Pharmacy -- "3.3. Доступность товаров" --> ClinicalOperations
+    Pharmacy -- "3.4. Данные поставок" --> DataAnalytics
+    
+    %% Сценарий 4: IoT и предиктивное ТО
+    EquipmentManufacturer -- "4.1. Телеметрия" --> EnterpriseIntegrationsPlatform
+    EnterpriseIntegrationsPlatform -- "4.2. Поток данных" --> MedicalEquipmentAndIoT
+    MedicalEquipmentAndIoT -- "4.3. Предупреждение о ТО" --> ClinicalOperations
+    MedicalEquipmentAndIoT -- "4.4. Аналитика оборудования" --> DataAnalytics
+    
+    %% Сценарий 5: Self-service аналитика
+    Analyst -- "5.1. Запрос отчёта" --> DataAnalytics
+    Customers -- "5.2. Данные клиентов" --> DataAnalytics
+    ClinicalOperations -- "5.3. Операционные данные" --> DataAnalytics
+    FinanceAndPayments -- "5.4. Финансовые данные" --> DataAnalytics
+    HRAndStaff -- "5.5. HR метрики" --> DataAnalytics
+    GoodsAndSupplyChains -- "5.6. Данные поставок" --> DataAnalytics
+    Pharmacy -- "5.7. Фармацевтические данные" --> DataAnalytics
+    MedicalEquipmentAndIoT -- "5.8. Данные оборудования" --> DataAnalytics
+    
+    %% Сценарий 6: Payroll и выплаты
+    HRAndStaff -- "6.1. Расчёт ЗП" --> FinanceAndPayments
+    FinanceAndPayments -- "6.2. Выплаты" --> Bank
+    Bank -- "6.3. Подтверждения" --> HRAndStaff
+    
+    %% Сценарий 7: Регуляторная отчётность
+    FinanceAndPayments -- "7.1. Фин.отчётность" --> Regulator
+    ClinicalOperations -- "7.2. Мед.статистика" --> Regulator
+    
+    %% Мониторинг и безопасность
+    AllBusinessDomains[Все бизнес-домены] -- "8.1. Логи, метрики, <br>трассировки" --> Observability
+    AllBusinessDomains -- "8.2. События безопасности" --> SecurityAndAudit
+    
+    %% Data Governance
+    AllBusinessDomains -- "9.1. Метаданные" --> DataGovernanceAndMetadata
+    DataGovernanceAndMetadata -- "9.2. Каталог данных, <br>lineage" --> Analyst
+
+    classDef firstLevel fill:#f5f5f5,stroke:#333,stroke-width:2px
+    
+    class ExternalEntities,SupportingDomains,BusinessDomains firstLevel

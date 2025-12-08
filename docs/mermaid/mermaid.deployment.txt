@@ -1,0 +1,46 @@
+flowchart TD
+    subgraph GitLabCICDPipeline["GitLab CI/CD Pipeline"]
+        direction LR
+        GitLabRepository[GitLab Repository] --> CICDPipeline[CI/CD Pipeline]
+        CICDPipeline --> TerraformApply[Terraform Apply]
+        TerraformApply --> HelmChartsDeployment[Helm Charts Deployment]
+    end
+    
+    TerraformApply --> TerraformManagedInfrastructure
+    HelmChartsDeployment --> ManuallyDeployedConfiguration
+    
+    subgraph TerraformManagedInfrastructure["Управляется Terraform (Infrastructure)"]
+        direction TB
+        subgraph YandexCloudResources["Yandex Cloud Resources"]
+            VPCNetwork[VPC Network]
+            SubnetK8sCluster[Subnet: k8s-cluster]
+            SubnetServices[Subnet: services]
+            NATGateway[NAT Gateway]
+        end
+        
+        subgraph ManagedServices["Managed Services"]
+            ManagedKubernetes[Managed Kubernetes<br/>Yandex Managed K8s]
+        end
+        
+        subgraph VirtualMachines["Virtual Machines"]
+            LegacyMigrationVMs[Legacy Migration VMs<br/>Various Sizes]
+        end
+    end
+    
+    subgraph ManuallyDeployedConfiguration["Разворачивается вручную <br>/ Helm (Configuration)"]
+        direction TB
+        subgraph KubernetesNamespacesResources["Kubernetes Namespaces"]
+            NamespaceDataAnalytics[Namespace: <br>data-analytics]
+            NamespaceFinanceAndPayments[Namespace: <br>finance-and-payments]
+            NamespaceMedicalRecordsAndData[Namespace: <br>medical-records-and-data]
+            NamespaceMedicalAnalyticsAndAI[Namespace: <br>medical-analytics-and-ai]
+            NamespaceIdentityAndAccess[Namespace: <br>identity-and-access]
+            NamespaceDataGovernance[Namespace: <br>data-governance]
+        end
+    end
+    
+    classDef firstLevel fill:#f5f5f5,stroke:#333,stroke-width:2px
+    classDef secondLevel fill:#e8e8e8,stroke:#666,stroke-width:1.5px
+    
+    class GitLabCICDPipeline,TerraformManagedInfrastructure,ManuallyDeployedConfiguration firstLevel
+    class YandexCloudResources,ManagedServices,VirtualMachines,KubernetesNamespacesResources secondLevel
