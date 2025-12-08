@@ -1,0 +1,49 @@
+flowchart TD
+    subgraph "GitLab CI/CD Pipeline"
+        direction LR
+        Repo[GitLab Repository] --> Pipeline[CI/CD Pipeline]
+        Pipeline --> Terraform[Terraform Apply]
+        Terraform --> Helm[Helm Charts Deployment]
+    end
+    
+    subgraph "Управляется Terraform <br>(Infrastructure)"
+        
+        subgraph "Yandex Cloud Resources"
+            VPC[VPC Network<br/>]
+            SubnetK8s[Subnet: k8s-cluster<br/>]
+            SubnetServices[Subnet: services<br/>]
+            NAT[NAT Gateway]
+            SG[Security Groups]
+        end
+        
+        subgraph "Managed Services"
+            K8s[Managed Kubernetes<br/>Yandex Managed K8s]
+        end
+        
+        subgraph "Virtual Machines"
+            MigrationVMs[Legacy Migration VMs<br/>Various Sizes]
+        end
+    end
+    
+    subgraph "Разворачивается вручную<br>/Helm (Configuration)"
+        subgraph "Kubernetes Namespaces <br>& Resources"
+            NamespaceAnalytics[Namespace: <br>data-analytics]
+            NamespaceFinance[Namespace: <br>finance-and-payments]
+            NamespaceMedical[Namespace: <br>medical-records-and-data]
+            NamespaceMedicalAnalytics[Namespace: <br>medical-analytics-and-ai]
+            NamespaceIAM[Namespace: <br>identity-and-access]
+            NamespaceDG[Namespace: <br>data-governance]
+            Configs[ConfigMaps & Secrets]
+        end
+    end
+    
+    Terraform --> VPC
+    Terraform --> K8s
+    Terraform --> MigrationVMs
+    
+    Helm --> NamespaceAnalytics
+    Helm --> NamespaceFinance
+    Helm --> NamespaceMedical
+    Helm --> NamespaceMedicalAnalytics
+    Helm --> NamespaceIAM
+    Helm --> NamespaceDG
