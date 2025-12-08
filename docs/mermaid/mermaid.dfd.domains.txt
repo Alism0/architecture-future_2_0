@@ -1,86 +1,90 @@
-flowchart TD
-    subgraph "Внешние сущности"
-        PATIENT[Пациент]
-        DOCTOR[Медицинский сотрудник]
-        ANALYST[Аналитик]
-        PARTNER[Фарм-партнёр]
-        MANUFACTURER[Производитель <br/>оборудования]
-        BANK[Банк]
-        REGULATOR[Регуляторы]
+flowchart LR
+    subgraph ExternalEntities["Внешние сущности"]
+        Patient[Пациент]
+        MedicalStaff[Медицинский сотрудник]
+        Analyst[Аналитик]
+        PharmaPartner[Фарм-партнёр]
+        EquipmentManufacturer[Производитель <br>оборудования]
+        Bank[Банк]
+        Regulator[Регуляторы]
     end
     
-    subgraph "Поддерживающие домены"
-        IAM[Identity & Access]
-        SEC[Security & Audit]
-        OBS[Observability]
-        DG[Data Governance<br/>& Metadata]
-        EIP[Enterprise<br/>Integrations Platform]
-        INFRA[Infrastructure<br/>Management]
+    subgraph SupportingDomains["Поддерживающие домены"]
+        IdentityAndAccess[Identity & Access]
+        SecurityAndAudit[Security & Audit]
+        Observability[Observability]
+        DataGovernanceAndMetadata[Data Governance <br>& Metadata]
+        EnterpriseIntegrationsPlatform[Enterprise Integrations <br>Platform]
+        InfrastructureManagement[Infrastructure Management]
     end
     
-    subgraph "Бизнес-домены"
-        CUST[Customers]
-        CLIN[Clinical Operations]
-        MREC[Medical Records & Data]
-        MAI[Medical Analytics & AI]
-        FIN[Finance & Payments]
-        HR[HR & Staff]
-        SUPPLY[Goods & Supply Chains]
-        PHARM[Pharmacy]
-        EQUIP[Medical Equipments<br/>& IoT]
-        ANALYTICS[Data Analytics]
+    subgraph BusinessDomains["Бизнес-домены"]
+        Customers[Customers]
+        ClinicalOperations[Clinical Operations]
+        MedicalRecordsAndData[Medical Records & Data]
+        MedicalAnalyticsAndAI[Medical Analytics & AI]
+        FinanceAndPayments[Finance & Payments]
+        HRAndStaff[HR & Staff]
+        GoodsAndSupplyChains[Goods & Supply Chains]
+        Pharmacy[Pharmacy]
+        MedicalEquipmentAndIoT[Medical Equipment & IoT]
+        DataAnalytics[Data Analytics]
     end
     
     %% Сценарий 1: Приём пациента с кросс-продажей кредита
-    PATIENT -- "1.1. Регистрация/вход" --> IAM
-    IAM -- "1.2. Аутентификация" --> CUST
-    DOCTOR -- "1.3. Приём пациента" --> CLIN
-    CLIN -- "1.4. Факт услуги" --> CUST
-    CLIN -- "1.5. Запрос мед.карты" --> MREC
-    CUST -- "1.6. Запрос кредита" --> FIN
-    FIN -- "1.7. Одобрение/отказ" --> CUST
+    Patient -- "1.1. Регистрация/вход" --> IdentityAndAccess
+    IdentityAndAccess -- "1.2. Аутентификация" --> Customers
+    MedicalStaff -- "1.3. Приём пациента" --> ClinicalOperations
+    ClinicalOperations -- "1.4. Факт услуги" --> Customers
+    ClinicalOperations -- "1.5. Запрос мед.карты" --> MedicalRecordsAndData
+    Customers -- "1.6. Запрос кредита" --> FinanceAndPayments
+    FinanceAndPayments -- "1.7. Одобрение/отказ" --> Customers
     
     %% Сценарий 2: ИИ-анализ эффективности лечения
-    CLIN -- "2.1. Агрегированные данные" --> DG
-    MREC -- "2.2. Анонимизированные данные" --> MAI
-    MAI -- "2.3. ML-модели" --> CLIN
-    MAI -- "2.4. Аналитика" --> ANALYTICS
+    ClinicalOperations -- "2.1. Агрегированные <br>данные" --> DataGovernanceAndMetadata
+    MedicalRecordsAndData -- "2.2. Анонимизированные <br>данные" --> MedicalAnalyticsAndAI
+    MedicalAnalyticsAndAI -- "2.3. ML-модели" --> ClinicalOperations
+    MedicalAnalyticsAndAI -- "2.4. Аналитика" --> DataAnalytics
     
     %% Сценарий 3: Интеграция фарм-партнёра
-    PARTNER -- "3.1. Поставка товаров" --> EIP
-    EIP -- "3.2. Обработка" --> PHARM
-    PHARM -- "3.3. Доступность товаров" --> CLIN
-    PHARM -- "3.4. Данные поставок" --> ANALYTICS
+    PharmaPartner -- "3.1. Поставка товаров" --> EnterpriseIntegrationsPlatform
+    EnterpriseIntegrationsPlatform -- "3.2. Обработка" --> Pharmacy
+    Pharmacy -- "3.3. Доступность товаров" --> ClinicalOperations
+    Pharmacy -- "3.4. Данные поставок" --> DataAnalytics
     
     %% Сценарий 4: IoT и предиктивное ТО
-    MANUFACTURER -- "4.1. Телеметрия" --> EIP
-    EIP -- "4.2. Поток данных" --> EQUIP
-    EQUIP -- "4.3. Предупреждение о ТО" --> CLIN
-    EQUIP -- "4.4. Аналитика оборудования" --> ANALYTICS
+    EquipmentManufacturer -- "4.1. Телеметрия" --> EnterpriseIntegrationsPlatform
+    EnterpriseIntegrationsPlatform -- "4.2. Поток данных" --> MedicalEquipmentAndIoT
+    MedicalEquipmentAndIoT -- "4.3. Предупреждение о ТО" --> ClinicalOperations
+    MedicalEquipmentAndIoT -- "4.4. Аналитика оборудования" --> DataAnalytics
     
     %% Сценарий 5: Self-service аналитика
-    ANALYST -- "5.1. Запрос отчёта" --> ANALYTICS
-    CUST -- "5.2. Данные клиентов" --> ANALYTICS
-    CLIN -- "5.3. Операционные данные" --> ANALYTICS
-    FIN -- "5.4. Финансовые данные" --> ANALYTICS
-    HR -- "5.5. HR метрики" --> ANALYTICS
-    SUPPLY -- "5.6. Данные поставок" --> ANALYTICS
-    PHARM -- "5.7. Фармацевтические данные" --> ANALYTICS
-    EQUIP -- "5.8. Данные оборудования" --> ANALYTICS
+    Analyst -- "5.1. Запрос отчёта" --> DataAnalytics
+    Customers -- "5.2. Данные клиентов" --> DataAnalytics
+    ClinicalOperations -- "5.3. Операционные данные" --> DataAnalytics
+    FinanceAndPayments -- "5.4. Финансовые данные" --> DataAnalytics
+    HRAndStaff -- "5.5. HR метрики" --> DataAnalytics
+    GoodsAndSupplyChains -- "5.6. Данные поставок" --> DataAnalytics
+    Pharmacy -- "5.7. Фармацевтические данные" --> DataAnalytics
+    MedicalEquipmentAndIoT -- "5.8. Данные оборудования" --> DataAnalytics
     
     %% Сценарий 6: Payroll и выплаты
-    HR -- "6.1. Расчёт ЗП" --> FIN
-    FIN -- "6.2. Выплаты" --> BANK
-    BANK -- "6.3. Подтверждения" --> HR
+    HRAndStaff -- "6.1. Расчёт ЗП" --> FinanceAndPayments
+    FinanceAndPayments -- "6.2. Выплаты" --> Bank
+    Bank -- "6.3. Подтверждения" --> HRAndStaff
     
     %% Сценарий 7: Регуляторная отчётность
-    FIN -- "7.1. Фин.отчётность" --> REGULATOR
-    CLIN -- "7.2. Мед.статистика" --> REGULATOR
+    FinanceAndPayments -- "7.1. Фин.отчётность" --> Regulator
+    ClinicalOperations -- "7.2. Мед.статистика" --> Regulator
     
-    %% 8 Мониторинг и безопасность
-    ALL_DOMAINS[Все бизнес-домены] -- "8.1 Логи, метрики, <br/>трассировки" --> OBS
-    ALL_DOMAINS -- "8.2 События безопасности" --> SEC
+    %% Мониторинг и безопасность
+    AllBusinessDomains[Все бизнес-домены] -- "8.1. Логи, метрики, <br>трассировки" --> Observability
+    AllBusinessDomains -- "8.2. События безопасности" --> SecurityAndAudit
     
-    %% 9 Data Governance
-    ALL_DOMAINS -- "9.1. Метаданные" --> DG
-    DG -- "9.2. Каталог данных, lineage" --> ANALYST
+    %% Data Governance
+    AllBusinessDomains -- "9.1. Метаданные" --> DataGovernanceAndMetadata
+    DataGovernanceAndMetadata -- "9.2. Каталог данных, <br>lineage" --> Analyst
+
+    classDef firstLevel fill:#f5f5f5,stroke:#333,stroke-width:2px
+    
+    class ExternalEntities,SupportingDomains,BusinessDomains firstLevel
